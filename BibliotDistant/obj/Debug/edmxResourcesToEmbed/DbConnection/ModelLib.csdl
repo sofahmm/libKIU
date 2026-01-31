@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="libraryKIUModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Author">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="BirthDate" Type="DateTime" Precision="0" />
+    <Property Name="DeathDate" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Book" Relationship="Self.FK_Book_Author" FromRole="Author" ToRole="Book" />
+  </EntityType>
+  <EntityType Name="Book">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DateMade" Type="DateTime" Precision="0" />
+    <Property Name="IdAuthor" Type="Int32" />
+    <Property Name="IdJanr" Type="Int32" />
+    <Property Name="IdShelf" Type="Int32" />
+    <NavigationProperty Name="Author" Relationship="Self.FK_Book_Author" FromRole="Book" ToRole="Author" />
+    <NavigationProperty Name="Janr" Relationship="Self.FK_Book_Janr" FromRole="Book" ToRole="Janr" />
+    <NavigationProperty Name="Shelf" Relationship="Self.FK_Book_Shelf" FromRole="Book" ToRole="Shelf" />
+    <NavigationProperty Name="HistoryReaderTicket" Relationship="Self.FK_HistoryReaderTicket_Book" FromRole="Book" ToRole="HistoryReaderTicket" />
+  </EntityType>
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="BirthDate" Type="DateTime" Precision="0" />
+    <Property Name="IdPost" Type="Int32" />
+    <Property Name="NumberPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IdGender" Type="Int32" />
+    <NavigationProperty Name="Gender" Relationship="Self.FK_Employee_Gender" FromRole="Employee" ToRole="Gender" />
+    <NavigationProperty Name="Post" Relationship="Self.FK_Employee_Post" FromRole="Employee" ToRole="Post" />
+    <NavigationProperty Name="HistoryReaderTicket" Relationship="Self.FK_HistoryReaderTicket_Employee" FromRole="Employee" ToRole="HistoryReaderTicket" />
+  </EntityType>
+  <EntityType Name="Gender">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_Employee_Gender" FromRole="Gender" ToRole="Employee" />
+    <NavigationProperty Name="Reader" Relationship="Self.FK_Reader_Gender1" FromRole="Gender" ToRole="Reader" />
+  </EntityType>
+  <EntityType Name="HistoryReaderTicket">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IdBook" Type="Int32" />
+    <Property Name="IdReaderTicket" Type="Int32" />
+    <Property Name="DateStart" Type="DateTime" Precision="0" />
+    <Property Name="DateEnd" Type="DateTime" Precision="0" />
+    <Property Name="IdEmployee" Type="Int32" />
+    <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Book" Relationship="Self.FK_HistoryReaderTicket_Book" FromRole="HistoryReaderTicket" ToRole="Book" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_HistoryReaderTicket_Employee" FromRole="HistoryReaderTicket" ToRole="Employee" />
+    <NavigationProperty Name="ReaderTicket" Relationship="Self.FK_HistoryReaderTicket_ReaderTicket" FromRole="HistoryReaderTicket" ToRole="ReaderTicket" />
+  </EntityType>
+  <EntityType Name="Janr">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Book" Relationship="Self.FK_Book_Janr" FromRole="Janr" ToRole="Book" />
+  </EntityType>
+  <EntityType Name="Post">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_Employee_Post" FromRole="Post" ToRole="Employee" />
+  </EntityType>
+  <EntityType Name="Reader">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="NumberPhone" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="BirthDate" Type="DateTime" Precision="0" />
+    <Property Name="IdGender" Type="Int32" />
+    <NavigationProperty Name="Gender" Relationship="Self.FK_Reader_Gender1" FromRole="Reader" ToRole="Gender" />
+    <NavigationProperty Name="ReaderTicket" Relationship="Self.FK_ReaderTicket_Reader" FromRole="Reader" ToRole="ReaderTicket" />
+  </EntityType>
+  <EntityType Name="ReaderTicket">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IdReader" Type="Int32" />
+    <Property Name="DateRegistr" Type="DateTime" Precision="0" />
+    <Property Name="DateEnd" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="HistoryReaderTicket" Relationship="Self.FK_HistoryReaderTicket_ReaderTicket" FromRole="ReaderTicket" ToRole="HistoryReaderTicket" />
+    <NavigationProperty Name="Reader" Relationship="Self.FK_ReaderTicket_Reader" FromRole="ReaderTicket" ToRole="Reader" />
+  </EntityType>
+  <EntityType Name="Shelf">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ColumnY" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="RowX" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Book" Relationship="Self.FK_Book_Shelf" FromRole="Shelf" ToRole="Book" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Book_Author">
+    <End Role="Author" Type="Self.Author" Multiplicity="0..1" />
+    <End Role="Book" Type="Self.Book" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Author">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Book">
+        <PropertyRef Name="IdAuthor" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Book_Janr">
+    <End Role="Janr" Type="Self.Janr" Multiplicity="0..1" />
+    <End Role="Book" Type="Self.Book" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Janr">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Book">
+        <PropertyRef Name="IdJanr" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Book_Shelf">
+    <End Role="Shelf" Type="Self.Shelf" Multiplicity="0..1" />
+    <End Role="Book" Type="Self.Book" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Shelf">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Book">
+        <PropertyRef Name="IdShelf" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HistoryReaderTicket_Book">
+    <End Role="Book" Type="Self.Book" Multiplicity="0..1" />
+    <End Role="HistoryReaderTicket" Type="Self.HistoryReaderTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Book">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="HistoryReaderTicket">
+        <PropertyRef Name="IdBook" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employee_Gender">
+    <End Role="Gender" Type="Self.Gender" Multiplicity="0..1" />
+    <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Gender">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Employee">
+        <PropertyRef Name="IdGender" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employee_Post">
+    <End Role="Post" Type="Self.Post" Multiplicity="0..1" />
+    <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Post">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Employee">
+        <PropertyRef Name="IdPost" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HistoryReaderTicket_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+    <End Role="HistoryReaderTicket" Type="Self.HistoryReaderTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="HistoryReaderTicket">
+        <PropertyRef Name="IdEmployee" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Reader_Gender1">
+    <End Role="Gender" Type="Self.Gender" Multiplicity="0..1" />
+    <End Role="Reader" Type="Self.Reader" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Gender">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Reader">
+        <PropertyRef Name="IdGender" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HistoryReaderTicket_ReaderTicket">
+    <End Role="ReaderTicket" Type="Self.ReaderTicket" Multiplicity="0..1" />
+    <End Role="HistoryReaderTicket" Type="Self.HistoryReaderTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ReaderTicket">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="HistoryReaderTicket">
+        <PropertyRef Name="IdReaderTicket" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ReaderTicket_Reader">
+    <End Role="Reader" Type="Self.Reader" Multiplicity="0..1" />
+    <End Role="ReaderTicket" Type="Self.ReaderTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Reader">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ReaderTicket">
+        <PropertyRef Name="IdReader" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="libraryKIUEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Author" EntityType="Self.Author" />
+    <EntitySet Name="Book" EntityType="Self.Book" />
+    <EntitySet Name="Employee" EntityType="Self.Employee" />
+    <EntitySet Name="Gender" EntityType="Self.Gender" />
+    <EntitySet Name="HistoryReaderTicket" EntityType="Self.HistoryReaderTicket" />
+    <EntitySet Name="Janr" EntityType="Self.Janr" />
+    <EntitySet Name="Post" EntityType="Self.Post" />
+    <EntitySet Name="Reader" EntityType="Self.Reader" />
+    <EntitySet Name="ReaderTicket" EntityType="Self.ReaderTicket" />
+    <EntitySet Name="Shelf" EntityType="Self.Shelf" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <AssociationSet Name="FK_Book_Author" Association="Self.FK_Book_Author">
+      <End Role="Author" EntitySet="Author" />
+      <End Role="Book" EntitySet="Book" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Book_Janr" Association="Self.FK_Book_Janr">
+      <End Role="Janr" EntitySet="Janr" />
+      <End Role="Book" EntitySet="Book" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Book_Shelf" Association="Self.FK_Book_Shelf">
+      <End Role="Shelf" EntitySet="Shelf" />
+      <End Role="Book" EntitySet="Book" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HistoryReaderTicket_Book" Association="Self.FK_HistoryReaderTicket_Book">
+      <End Role="Book" EntitySet="Book" />
+      <End Role="HistoryReaderTicket" EntitySet="HistoryReaderTicket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employee_Gender" Association="Self.FK_Employee_Gender">
+      <End Role="Gender" EntitySet="Gender" />
+      <End Role="Employee" EntitySet="Employee" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employee_Post" Association="Self.FK_Employee_Post">
+      <End Role="Post" EntitySet="Post" />
+      <End Role="Employee" EntitySet="Employee" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HistoryReaderTicket_Employee" Association="Self.FK_HistoryReaderTicket_Employee">
+      <End Role="Employee" EntitySet="Employee" />
+      <End Role="HistoryReaderTicket" EntitySet="HistoryReaderTicket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Reader_Gender1" Association="Self.FK_Reader_Gender1">
+      <End Role="Gender" EntitySet="Gender" />
+      <End Role="Reader" EntitySet="Reader" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HistoryReaderTicket_ReaderTicket" Association="Self.FK_HistoryReaderTicket_ReaderTicket">
+      <End Role="ReaderTicket" EntitySet="ReaderTicket" />
+      <End Role="HistoryReaderTicket" EntitySet="HistoryReaderTicket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ReaderTicket_Reader" Association="Self.FK_ReaderTicket_Reader">
+      <End Role="Reader" EntitySet="Reader" />
+      <End Role="ReaderTicket" EntitySet="ReaderTicket" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
